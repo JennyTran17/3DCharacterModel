@@ -398,6 +398,16 @@ namespace StarterAssets
             }
         }
 
+        private void OnRunSmoke(AnimationEvent animationEvent)
+        {
+            var smokePrefab = animationEvent.objectReferenceParameter as GameObject;
+            if (animationEvent.animatorClipInfo.weight > 0.5f && smokePrefab != null)
+            {
+                var smoke = Instantiate(smokePrefab, transform.position, transform.rotation);
+                Destroy(smoke, 3f);
+            }
+        }
+
         private void OnKungFuSound(AnimationEvent animationEvent)
         {
             var clip = animationEvent.objectReferenceParameter as AudioClip;

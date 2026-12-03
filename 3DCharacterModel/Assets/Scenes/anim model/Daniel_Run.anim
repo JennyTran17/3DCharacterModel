@@ -24562,10 +24562,24 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
+  - time: 0.029999996
+    functionName: OnRunSmoke
+    data: 
+    objectReferenceParameter: {fileID: 104829970813648393, guid: d3015b7eea383f64d8b81f965cc466e7, type: 3}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
   - time: 0.42999995
     functionName: OnFootstep
     data: 
     objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 0.42999995
+    functionName: OnRunSmoke
+    data: 
+    objectReferenceParameter: {fileID: 104829970813648393, guid: d3015b7eea383f64d8b81f965cc466e7, type: 3}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
