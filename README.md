@@ -121,6 +121,7 @@ The locomotion state is a blend tree driven by the Speed parameter. It blends Id
 I used animation events in the Animation window to trigger code and sound at exact moments of a clip. Each event calls a method on the character's Third Person Controller:
 
 - **Footsteps:** OnFootstep events on the Walk and Run clips at each foot contact, so footstep sounds match the steps.
+- **Run smoke (particle effect):** OnRunSmoke events on the Run clip, at the same moments as the footsteps, spawn a smoke particle system at the character's feet. The smoke prefab is set in the event's Object field.
 - **Wave:** an OnWaveSound event on Daniel_Wave plays the hey_audio sound as the hand is raised. The sound clip is set in the event's Object field.
 - **Kung fu:** an OnKungFuSound event on Daniel_KungFu plays the punch sound when the pose lands. It uses the same method as the wave sound, so changing the sound only means changing the Object field.
 
@@ -132,9 +133,13 @@ I used animation events in the Animation window to trigger code and sound at exa
 
 *Figure 15: OnFootstep event on the Daniel_Run clip*
 
+![OnRunSmoke event](images_vids_project_report/smokeParticleChannel.png)
+
+*Figure 16: OnRunSmoke event on the Daniel_Run clip, a second event at each footstep that plays a smoke particle system while running
+
 ![OnKungFuSound event](images_vids_project_report/metaChannel3.png)
 
-*Figure 16: OnKungFuSound event on the Daniel_KungFu clip*
+*Figure 17: OnKungFuSound event on the Daniel_KungFu clip*
 
 ### Extra animation: kung fu pose
 
@@ -142,7 +147,7 @@ I added a fourth animation in Blender: a kung fu stance. It is triggered with th
 
 ![The kung fu pose in Unity](images_vids_project_report/kungFuScreenshot.png)
 
-*Figure 17: The kung fu pose in Unity*
+*Figure 18: The kung fu pose in Unity*
 
 ### Transition to ragdoll
 
@@ -155,16 +160,25 @@ I also turned off the movement script as well to stop the "CharacterController.M
 
 ![Ragdoll bone setup](images_vids_project_report/characterInUnity.png)
 
-*Figure 18: Ragdoll bone setup with Rigidbody, Capsule Collider and Character Joint*
+*Figure 19: Ragdoll bone setup with Rigidbody, Capsule Collider and Character Joint*
 
-### Final demonstration
+### Demo
 
 This screen recording shows the finished character in Unity Play Mode.
 (Click image to watch video)
 
 [![Unity Play Mode recording of the character](images_vids_project_report/unityPlayMode.png)](images_vids_project_report/animationClip.mp4)
 
-*Figure 19: Unity Play Mode recording of the character: [animationClip.mp4](images_vids_project_report/animationClip.mp4)*
+*Figure 20: Unity Play Mode recording of the character: [animationClip.mp4](images_vids_project_report/animationClip.mp4)*
+
+### Updated: added particle system metachannel event
+
+This recording shows the final version with the smoke particle system added as a meta channel event on the Run animation.
+(Click image to watch video)
+
+[![Updated demo with the particle system meta channel event](images_vids_project_report/updatedAnimThumb.png)](images_vids_project_report/UpdatedFinalAnims.mp4)
+
+*Figure 21: Updated demo with the smoke particle system event: [UpdatedFinalAnims.mp4](images_vids_project_report/UpdatedFinalAnims.mp4)*
 
 ## Problems and how I fixed them
 
